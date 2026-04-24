@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Fagquiz – Autisme og atferd</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        text-align: center;
+        padding: 30px;
+    }
+    .quiz-box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #2980b9;
+    }
+    #result {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Fagquiz: Autisme og utfordrende atferd</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="result"></p>
+    <button onclick="nextQuestion()">Neste spørsmål</button>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "Hva er ofte en viktig årsak til utfordrende atferd?",
+        answers: [
+            "Manglende motivasjon",
+            "Kommunikasjonsvansker",
+            "Dårlig oppdragelse",
+            "Latskap"
+        ],
+        correct: 1
+    },
+    {
+        question: "Hva bør man gjøre først ved utfordrende atferd?",
+        answers: [
+            "Straffe",
+            "Ignorere",
+            "Kartlegge funksjon og årsak",
+            "Heve stemmen"
+        ],
+        correct: 2
+    },
+    {
+        question: "Hva er viktig i møte med personer med autisme?",
+        answers: [
+            "Uforutsigbarhet",
+            "Struktur og forutsigbarhet",
+            "Høyt tempo",
+            "Lite kommunikasjon"
+        ],
+        correct: 1
+    },
+    {
+        question: "Hva betyr 'lav arousal' tilnærming?",
+        answers: [
+            "Øke stressnivået",
+            "Være passiv",
+            "Redusere stress og stimuli",
+            "Ignorere personen"
+        ],
+        correct: 2
+    },
+    {
+        question: "Hva er et godt tiltak ved sensorisk sensitivitet?",
+        answers: [
+            "Mer støy",
+            "Tilpasse miljøet",
+            "Ignorere behovet",
+            "Presse gjennom aktivitet"
+        ],
+        correct: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("result").innerHTML = "";
+    const q = quiz[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    const correct = quiz[currentQuestion].correct;
+    if (index === correct) {
+        score++;
+        document.getElementById("result").innerHTML = "Riktig!";
+    } else {
+        document.getElementById("result").innerHTML = "Feil svar.";
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            "<h2>Ferdig!</h2><p>Du fikk " + score + " av " + quiz.length + " riktige.</p>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
